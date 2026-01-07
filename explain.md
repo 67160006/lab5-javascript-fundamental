@@ -1,170 +1,177 @@
-## 1️⃣ Variables & Data Types (01-variables.js)
+# JavaScript Fundamentals – Explain (Activity 1–5)
 
-📌 แนวคิดที่เรียนรู้
+เอกสารนี้อธิบาย **ผลลัพธ์ (Console Output)** และ **กระบวนการทำงานของโค้ด**
+ตั้งแต่พื้นฐานจนถึงการบูรณาการเป็น Mini Application (Quiz)
 
-การประกาศตัวแปรด้วย const และ let
+---
 
-ชนิดข้อมูลพื้นฐานของ JavaScript
+# Activity 1: Variables & Data Types
 
-การใช้งาน Object และ Array
+## สิ่งที่โค้ดทำ
+- แสดงการใช้งาน `const`, `let`
+- อธิบาย Primitive / Object data types
+- แสดง `typeof`, type coercion
+- ใช้ object และ method
+- แยก truthy / falsy
 
-Truthy / Falsy และ Type Coercion
+## ตัวอย่างผลลัพธ์
+MAX_USERS: 100
+count after increment: 2
+Strings: John Doe
+typeof []: object
+'5' + 2: 52
+Full name: Alice Smith
+Falsy values: false
+Truthy values: true
 
-💻 ตัวอย่างโค้ด
-const MAX_USERS = 100;
-const PI = 3.14159;
+markdown
+Copy code
 
-let count = 1;
-count++;
+## อธิบายการทำงาน
+- `const` ใช้กับค่าคงที่, `let` ใช้กับค่าที่เปลี่ยนได้
+- JavaScript มี primitive type เช่น number, string, boolean
+- Array และ Object จัดเป็น `object`
+- `+` ต่อ string แต่ `- * /` แปลงเป็นตัวเลข
+- Method ใน object ใช้ `this` อ้างถึง object ปัจจุบัน
+- ค่า falsy มีจำกัด (0, "", null, undefined, false, NaN)
 
-const person = {
-  name: "John",
-  age: 25,
-  isStudent: true,
-  hobbies: ["reading", "gaming", "coding"]
-};
+---
 
-console.log(person.name);
-console.log(person.hobbies.join(", "));
+# Activity 2: Functions & Arrow Functions
 
-ℹ️ สิ่งที่ควรรู้
+## สิ่งที่โค้ดทำ
+- เปรียบเทียบ Function Declaration / Expression
+- ใช้ Arrow Function
+- Default / Rest / Destructuring parameters
+- Callback function
+- Object ที่ return function ได้
 
-const ป้องกันการเปลี่ยนค่า reference
+## ตัวอย่างผลลัพธ์
+Hello, John!
+add(5, 3): 8
+square(5): 25
+sum(1,2,3): 6
+Alice, 22 years old, from Chiang Mai
+Email is valid
+Doubled: [2,4,6,8,10]
 
-typeof null จะได้ค่าเป็น "object" (พฤติกรรมพิเศษของ JavaScript)
+markdown
+Copy code
 
-Array และ Object เป็น truthy
+## อธิบายการทำงาน
+- Function Declaration ถูก hoist
+- Function Expression เก็บ function ในตัวแปร
+- Arrow function ทำให้โค้ดสั้นลง
+- Rest parameter รวม argument เป็น array
+- Callback คือการส่ง function เข้าไปเป็น parameter
+- ใช้ `this` ใน object method
 
-## 2️⃣ Functions & Arrow Functions (02-functions.js)
+---
 
-📌 แนวคิดที่เรียนรู้
+# Activity 3: Control Flow & Logic
 
-รูปแบบการเขียนฟังก์ชันหลายแบบ
+## สิ่งที่โค้ดทำ
+- ใช้ if / else, switch
+- ternary operator
+- logical operators
+- short-circuit evaluation
+- form validation
+- decision logic (traffic light)
 
-Default / Rest Parameters
+## ตัวอย่างผลลัพธ์
+Age 25: Adult
+Day 7: Sunday
+Saturday: Weekend
+Can drive: true
+Score 85: Grade B
+Valid user: isValid true
+red: 🛑🛑 STOP
 
-Destructuring
+markdown
+Copy code
 
-Callback Function
+## อธิบายการทำงาน
+- if/else ตรวจเงื่อนไขจากบนลงล่าง
+- switch เหมาะกับการเปรียบเทียบค่าเดียว
+- ternary คือ if/else แบบย่อ
+- `&&` ต้องจริงทั้งหมด, `||` จริงอย่างน้อยหนึ่ง
+- JavaScript หยุดประเมินทันทีเมื่อรู้ผล (short-circuit)
+- Validation เก็บ error เป็น array
 
-💻 ตัวอย่างโค้ด
-function greet(name = "Guest") {
-  return `Hello, ${name}!`;
-}
+---
 
-const add = (a, b) => a + b;
+# Activity 4: Loops & Array Methods
 
-const sum = (...numbers) =>
-  numbers.reduce((total, n) => total + n, 0);
+## สิ่งที่โค้ดทำ
+- for, while, for...of, for...in
+- forEach, map, filter, reduce
+- method chaining
+- วิเคราะห์ข้อมูลนักเรียน
 
-console.log(greet("John"));
-console.log(add(5, 3));
-console.log(sum(1, 2, 3, 4));
+## ตัวอย่างผลลัพธ์
+i = 0 ... i = 4
+Blastoff! 🚀🚀
+Doubled: [2,4,6,8,10]
+Even numbers: [2,4]
+Sum: 15
+Even numbers squared: 2²=4, 4²=16, ...
+Class average: 87.00
+Top scorer: Alice (95)
 
-⭐ แนวคิดสำคัญ
+markdown
+Copy code
 
-Arrow Function เขียนสั้นและอ่านง่าย
+## อธิบายการทำงาน
+- loop แบบดั้งเดิมใช้ควบคุม index
+- for...of วนค่าใน array
+- for...in วน key ของ object
+- map แปลง array → array ใหม่
+- filter คัดเลือก element
+- reduce รวมข้อมูลเป็นค่าเดียว
+- chaining ทำงานเป็น pipeline
 
-Rest Parameter ใช้รับค่าจำนวนไม่จำกัด
+---
 
-Callback ทำให้โค้ดมีความยืดหยุ่นสูง
+# Activity 5: Integration – Quiz Application
 
-## 3️⃣ Control Flow & Logic (03-control-flow.js)
+## สิ่งที่โค้ดทำ
+- รวมทุกแนวคิดเป็น Quiz Application
+- ใช้ array of objects เก็บคำถาม
+- จำลองการตอบด้วย `Math.random`
+- คำนวณคะแนน, เกรด, feedback
+- แสดงสถิติด้วย reduce
 
-📌 แนวคิดที่เรียนรู้
+## ตัวอย่างผลลัพธ์
+Q1: What is 5 + 3?
+Your answer: 8
+✅ CORRECT
 
-if / else และ switch
+FINAL SCORE: 3/5 (60.0%)
+GRADE: C
 
-Logical Operators
+STATISTICS:
+Correct: 3
+Incorrect: 2
 
-Ternary Operator
+markdown
+Copy code
 
-Short-circuit และ Optional Chaining
+## อธิบายการทำงาน
+- `quizzes` เก็บคำถามทั้งหมด
+- `forEach` ประมวลผลทีละข้อ
+- เปรียบเทียบคำตอบกับ index ที่ถูกต้อง
+- `filter` ใช้นับจำนวนข้อที่ถูก
+- if/else ใช้กำหนดเกรด
+- `reduce` สรุปจำนวนถูก/ผิด
+- แยกขั้นตอนชัดเจน: ข้อมูล → ประมวลผล → แสดงผล
 
-💻 ตัวอย่างโค้ด
-function checkAge(age) {
-  if (age < 13) return "Child";
-  if (age < 20) return "Teenager";
-  if (age < 60) return "Adult";
-  return "Senior";
-}
+---
 
-const role = "admin";
-const access = role === "admin" ? "Full Access" : "Limited Access";
+# สรุปภาพรวม Activity 1–5
 
-console.log(checkAge(25));
-console.log(access);
-
-✅ Best Practice
-
-ใช้ early return เพื่อลด nested condition
-
-ใช้ ?. เพื่อป้องกัน runtime error
-
-## 4️⃣ Loops & Array Methods (04-loops.js)
-
-📌 แนวคิดที่เรียนรู้
-
-การวนลูปหลายรูปแบบ
-
-Array Methods ที่ใช้บ่อยในงานจริง
-
-Method Chaining
-
-💻 ตัวอย่างโค้ด
-const numbers = [1, 2, 3, 4, 5];
-
-const result = numbers
-  .filter(n => n % 2 === 0)
-  .map(n => n * n)
-  .reduce((sum, n) => sum + n, 0);
-
-console.log(result);
-
-🧠 สรุป Array Methods
-Method	ใช้ทำอะไร
-map	แปลงข้อมูล
-filter	คัดเลือกข้อมูล
-reduce	รวมข้อมูล
-
-## 5️⃣ Integration Project – Quiz App (05-integration.js)
-
-🎯 ภาพรวม
-
-Mini Project ที่รวมทุกแนวคิด:
-
-Array of Objects
-
-Loop & Condition
-
-Function & Logic
-
-Data Analysis
-
-🗂️ โครงสร้างข้อมูล
-const questions = [
-  {
-    question: "What is 5 + 3?",
-    choices: [6, 7, 8, 9],
-    answer: 8
-  },
-  {
-    question: "What is the capital of Thailand?",
-    choices: ["Bangkok", "Chiang Mai", "Phuket"],
-    answer: "Bangkok"
-  }
-];
-
-⚙️ Logic หลัก
-let score = 0;
-
-questions.forEach(q => {
-  const userAnswer =
-    q.choices[Math.floor(Math.random() * q.choices.length)];
-
-  if (userAnswer === q.answer) {
-    score++;
-  }
-});
-
-const percentage = (score / questions.length) * 100;
+สิ่งที่ได้เรียนรู้ทั้งหมด:
+- ตัวแปรและชนิดข้อมูล
+- การเขียน function หลายรูปแบบ
+- การควบคุมทิศทางโปรแกรม
+- การวนซ้ำและจัดการ array
+- การนำทุกอย่างมาสร้าง Application จริง
